@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakuna Matatah Preschool and Childcare</title>
+    <!-- Link to your new custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+import { useState } from 'react';
+
+// Importing images with their content fetch IDs
+const images = {
+    school: { src: 'uploaded:school.jpeg-a48f2bc8-b830-4e81-aa61-697db2acce24', alt: 'Hakuna Matatah School' },
+    owners: { src: 'uploaded:Owners WElcome.jpg-def6dde5-298a-4fb1-a424-23910cee1a07', alt: 'Owners Welcome' },
+    staff: { src: 'uploaded:Daycare Staff.jpg-254612ce-68b0-4736-bc8f-5fbab8e13d79', alt: 'Daycare Staff' },
+    parentTestimonies: { src: 'uploaded:Parent testimonies.png-dc70e8f9-c4e3-47b7-a308-40f5c6c96963', alt: 'Parent Testimonies' },
+    simba: { src: 'uploaded:simba.jpg-ff6cbcad-b639-4eeb-b8bc-170f4de3a2b8', alt: 'Simba Classroom' },
+    timon: { src: 'uploaded:timon.jpg-246ceacd-c1df-4413-a037-425c9ba360c7', alt: 'Timon Classroom' },
+    pumba: { src: 'uploaded:pumba.jpg-1b8e1c75-70e3-4c37-8548-927d1a81733b', alt: 'Pumba Classroom' },
+    zazu: { src: 'uploaded:zazu.jpg-9a8a4b12-baaa-4d01-aae6-62c7fefbbad6', alt: 'Zazu Classroom' },
+    img1: { src: 'uploaded:IMG_1238.jpg-57eef518-e557-469b-bb6c-822bd16e0c52', alt: 'Playtime at Hakuna Matatah' },
+    img2: { src: 'uploaded:IMG_3129.jpg-0c90b3c9-6388-4180-9610-bc8ac3ddaa53', alt: 'Outdoor fun at school' },
+    img3: { src: 'uploaded:IMG_2926.jpg-18b610e4-69cb-4580-a6a4-183eaeda1ccc', alt: 'Children learning' },
+    img4: { src: 'uploaded:IMG_2954.jpg-727859fb-539d-422f-a559-030e49710184', alt: 'Art and craft session' },
+};
+
+// Curriculum data for each classroom
+const curricula = {
+    simba: {
+        title: "Infant (SIMBA) Curriculum",
+        ageRange: "6 Months - 2.5 Years",
+        schedule: [
+            { time: "8:00 AM - 9:00 AM", activity: "Arrival & Free Play" },
+            { time: "9:00 AM - 9:30 AM", activity: "Breakfast" },
+            { time: "9:30 AM - 10:00 AM", activity: "Circle Time: Welcome song, morning stretches." },
+            { time: "10:00 AM - 11:00 AM", activity: "Center Time: Sensory play, block building, music corner." },
+            { time: "11:00 AM - 11:15 AM", activity: "Snack Time" },
+            { time: "11:15 AM - 12:15 PM", activity: "Outdoor Play: Gross motor skills development." },
+            { time: "12:15 PM - 12:30 PM", activity: "Story Time: Reading books." },
+            { time: "12:30 PM - 1:00 PM", activity: "Lunch Prep & Handwashing" },
+            { time: "1:00 PM - 2:00 PM", activity: "Lunch" },
+            { time: "2:00 PM - 2:30 PM", activity: "Quiet Time & Story Time" },
+            { time: "2:30 PM - 4:00 PM", activity: "Nap Time / Quiet Rest" },
+            { time: "4:00 PM - 4:30 PM", activity: "Wake-up & Bathroom Break" },
+            { time: "4:30 PM - 5:00 PM", activity: "Afternoon Snack" },
+            { time: "5:00 PM - 6:00 PM", activity: "Afternoon Activity: Fine motor practice, arts & crafts." },
+            { time: "6:00 PM - 7:00 PM", activity: "Outdoor Play & Dismissal" },
+        ],
+        objectives: [
+            "ASL: Learn 41 basic signs.",
+            "Academics: Introduce colors, shapes, numbers (1-10), and the alphabet.",
+            "Social-Emotional: Develop social skills and kindness through group activities.",
+            "Motor Skills: Improve fine and gross motor skills through play and crafts.",
+            "Personal Identity: Begin to recognize their own name."
+        ],
+        curriculumWeeks: [
+            {
+                week: "Week 1: September 2-5, 2025 - All About Me",
+                details: [
+                    "Learning Focus: ASL: 'Hello', Social/Emotional: Making new friends, sharing toys.",
+                    "Circle Time: Sing 'The More We Get Together.' Read 'Wiggle' by Doreen Cronin.",
+                    "Gross Motor: Tummy time on a blanket with mirrors. For toddlers, 'Simon Says' with body parts.",
+                    "Fine Motor/Crafts: Fingerpainting with non-toxic paint on paper.",
+                    "Activity: Create a collage of family photos."
+                ]
+            },
+            {
+                week: "Week 2: September 8-12 - Colors: Red",
+                details: [
+                    "Learning Focus: ASL: 'Red', Color: Introduce the color red.",
+                    "Circle Time: Read 'Red, Red, Red' by Mary Serfozo. Sing 'If You're Happy and You Know It.'",
+                    "Gross Motor: Play with red balls, crawl or walk to red objects.",
+                    "Fine Motor/Crafts: Glue red construction paper or pom-poms onto a red outline.",
+                    "Activity: Sensory bin with red scarves, plastic containers, and red toys."
+                ]
+            },
+            {
+                week: "Week 3: September 15-19 - Colors: Yellow",
+                details: [
+                    "Learning Focus: ASL: 'Yellow', Color: Introduce the color yellow.",
+                    "Circle Time: Read 'Freight Train' by Donald Crews. Sing 'Twinkle, Twinkle, Little Star.'",
+                    "Gross Motor: 'Walk like a duck' and 'fly like a bee' while talking about yellow things.",
+                    "Fine Motor/Crafts: Paint with yellow paint or glue yellow cotton balls to a sun cutout.",
+                    "Activity: Sensory bin with yellow cornmeal and yellow toys."
+                ]
+            },
+        ]
+    },
+    timon: {
+        title: "Toddler (TIMON) Curriculum",
+        ageRange: "6 Months - 2.5 Years",
+        schedule: [
+            { time: "8:00 AM - 9:00 AM", activity: "Arrival & Free Play" },
+            { time: "9:00 AM - 9:30 AM", activity: "Breakfast" },
+            { time: "9:30 AM - 10:00 AM", activity: "Circle Time: Welcome song, morning stretches." },
+            { time: "10:00 AM - 11:00 AM", activity: "Center Time: Sensory play, block building, music corner." },
+            { time: "11:00 AM - 11:15 AM", activity: "Snack Time" },
+            { time: "11:15 AM - 12:15 PM", activity: "Outdoor Play: Gross motor skills development." },
+            { time: "12:15 PM - 12:30 PM", activity: "Story Time: Reading books." },
+            { time: "12:30 PM - 1:00 PM", activity: "Lunch Prep & Handwashing" },
+            { time: "1:00 PM - 2:00 PM", activity: "Lunch" },
+            { time: "2:00 PM - 2:30 PM", activity: "Quiet Time & Story Time" },
+            { time: "2:30 PM - 4:00 PM", activity: "Nap Time / Quiet Rest" },
+            { time: "4:00 PM - 4:30 PM", activity: "Wake-up & Bathroom Break" },
+            { time: "4:30 PM - 5:00 PM", activity: "Afternoon Snack" },
+            { time: "5:00 PM - 6:00 PM", activity: "Afternoon Activity: Fine motor practice, arts & crafts." },
+            { time: "6:00 PM - 7:00 PM", activity: "Outdoor Play & Dismissal" },
+        ],
+        objectives: [
+            "ASL: Learn 41 basic signs.",
+            "Academics: Introduce colors, shapes, numbers (1-10), and the alphabet.",
+            "Social-Emotional: Develop social skills and kindness through group activities.",
+            "Motor Skills: Improve fine and gross motor skills through play and crafts.",
+            "Personal Identity: Begin to recognize their own name."
+        ],
+        curriculumWeeks: [
+            {
+                week: "Week 1: September 2-5, 2025 - All About Me",
+                details: [
+                    "Learning Focus: ASL: 'Hello', Social/Emotional: Making new friends, sharing toys.",
+                    "Circle Time: Sing 'The More We Get Together.' Read 'Wiggle' by Doreen Cronin.",
+                    "Gross Motor: Tummy time on a blanket with mirrors. For toddlers, 'Simon Says' with body parts.",
+                    "Fine Motor/Crafts: Fingerpainting with non-toxic paint on paper.",
+                    "Activity: Create a collage of family photos."
+                ]
+            },
+            {
+                week: "Week 2: September 8-12 - Colors: Red",
+                details: [
+                    "Learning Focus: ASL: 'Red', Color: Introduce the color red.",
+                    "Circle Time: Read 'Red, Red, Red' by Mary Serfozo. Sing 'If You're Happy and You Know It.'",
+                    "Gross Motor: Play with red balls, crawl or walk to red objects.",
+                    "Fine Motor/Crafts: Glue red construction paper or pom-poms onto a red outline.",
+                    "Activity: Sensory bin with red scarves, plastic containers, and red toys."
+                ]
+            },
+            {
+                week: "Week 3: September 15-19 - Colors: Yellow",
+                details: [
+                    "Learning Focus: ASL: 'Yellow', Color: Introduce the color yellow.",
+                    "Circle Time: Read 'Freight Train' by Donald Crews. Sing 'Twinkle, Twinkle, Little Star.'",
+                    "Gross Motor: 'Walk like a duck' and 'fly like a bee' while talking about yellow things.",
+                    "Fine Motor/Crafts: Paint with yellow paint or glue yellow cotton balls to a sun cutout.",
+                    "Activity: Sensory bin with yellow cornmeal and yellow toys."
+                ]
+            },
+        ]
+    },
+    pumba: {
+        title: "Preschool (PUMBA) Curriculum",
+        ageRange: "2.5 - 4 Years",
+        schedule: [
+            { time: "8:00 AM - 9:00 AM", activity: "Arrival & Free Play" },
+            { time: "9:00 AM - 9:30 AM", activity: "Breakfast" },
+            { time: "9:30 AM - 10:00 AM", activity: "Circle Time: Daily greetings, weather, and a quick read-aloud." },
+            { time: "10:00 AM - 11:00 AM", activity: "Center Time: Art, blocks, dramatic play, and manipulatives." },
+            { time: "11:00 AM - 11:15 AM", activity: "Snack Time" },
+            { time: "11:15 AM - 12:15 PM", activity: "Outdoor Play: Group games, running, and climbing." },
+            { time: "12:15 PM - 12:30 PM", activity: "Story Time: Group reading with questions and discussion." },
+            { time: "12:30 PM - 1:00 PM", activity: "Lunch Prep & Handwashing" },
+            { time: "1:00 PM - 2:00 PM", activity: "Lunch" },
+            { time: "2:00 PM - 2:30 PM", activity: "Quiet Time & Story Time" },
+            { time: "2:30 PM - 4:00 PM", activity: "Nap Time / Quiet Rest" },
+            { time: "4:00 PM - 4:30 PM", activity: "Wake-up & Bathroom Break" },
+            { time: "4:30 PM - 5:00 PM", activity: "Afternoon Snack" },
+            { time: "5:00 PM - 6:00 PM", activity: "Afternoon Activity: Structured, teacher-led activity related to the weekly theme." },
+            { time: "6:00 PM - 7:00 PM", activity: "Outdoor Play & Dismissal" },
+        ],
+        objectives: [
+            "Cognitive Development: Introduce more complex concepts like counting, sorting, and early literacy.",
+            "Social-Emotional: Encourage cooperation, sharing, and problem-solving through play.",
+            "Motor Skills: Develop fine motor skills with cutting and drawing, and gross motor skills with hopping and jumping.",
+            "Creativity: Foster imagination through art projects and dramatic play."
+        ],
+        curriculumWeeks: [
+            { week: "Week 1: September 2-5, 2025 - All About Me", details: ["Learning about self, family, and friends.", "Crafting self-portraits.", "Singing 'Head, Shoulders, Knees, and Toes'."] },
+            { week: "Week 2: September 8-12 - Fall Harvest", details: ["Exploring autumn colors and textures.", "Making leaf rubbings.", "Learning about different fruits and vegetables."] },
+            { week: "Week 3: September 15-19 - Community Helpers", details: ["Discussing different jobs and roles in the community.", "Dress-up as doctors, firefighters, and police officers.", "Learning about safety rules."] }
+        ]
+    },
+    zazu: {
+        title: "School Age (ZAZU) Curriculum",
+        ageRange: "4-5+ Years",
+        schedule: [
+            { time: "8:00 AM - 9:00 AM", activity: "Arrival & Free Play" },
+            { time: "9:00 AM - 9:30 AM", activity: "Breakfast" },
+            { time: "9:30 AM - 10:00 AM", activity: "Circle Time: Morning meeting, calendar, and show & tell." },
+            { time: "10:00 AM - 11:00 AM", activity: "Academic Time: Letter and number recognition, writing practice, and basic math concepts." },
+            { time: "11:00 AM - 11:15 AM", activity: "Snack Time" },
+            { time: "11:15 AM - 12:15 PM", activity: "Outdoor Play: Organized games and free exploration." },
+            { time: "12:15 PM - 12:30 PM", activity: "Story Time: Chapter books or longer stories." },
+            { time: "12:30 PM - 1:00 PM", activity: "Lunch Prep & Handwashing" },
+            { time: "1:00 PM - 2:00 PM", activity: "Lunch" },
+            { time: "2:00 PM - 2:30 PM", activity: "Quiet Time & Homework Hub" },
+            { time: "2:30 PM - 4:00 PM", activity: "Structured Play: Teacher-led activities, board games, and puzzles." },
+            { time: "4:00 PM - 4:30 PM", activity: "Wake-up & Bathroom Break" },
+            { time: "4:30 PM - 5:00 PM", activity: "Afternoon Snack" },
+            { time: "5:00 PM - 6:00 PM", activity: "Creative Time: Art projects, science experiments, or building challenges." },
+            { time: "6:00 PM - 7:00 PM", activity: "Outdoor Play & Dismissal" },
+        ],
+        objectives: [
+            "Academics: Prepare for kindergarten and beyond with strong foundations in literacy and numeracy.",
+            "Social-Emotional: Develop cooperative skills, conflict resolution, and independence.",
+            "Motor Skills: Refine fine motor skills for writing and drawing, and enhance coordination for sports.",
+            "Problem-Solving: Encourage critical thinking through structured challenges and experiments."
+        ],
+        curriculumWeeks: [
+            { week: "Week 1: September 2-5, 2025 - All About Me", details: ["Learning about personal information.", "Creating 'All About Me' posters.", "Discussing family traditions."] },
+            { week: "Week 2: September 8-12 - The Solar System", details: ["Learning about planets and stars.", "Building a model solar system.", "Reading non-fiction books about space."] },
+            { week: "Week 3: September 15-19 - Dinosaurs", details: ["Becoming paleontologists.", "Digging for 'dinosaur bones' in the sandpit.", "Learning the names of different dinosaurs."] }
+        ]
+    }
+};
+
+const navItems = [
+    { name: 'Home', href: 'home' },
+    { name: 'About Us', href: 'about' },
+    { name: 'Staff', href: 'staff' },
+    { name: 'Classrooms', href: 'classrooms' },
+    { name: 'Gallery', href: 'gallery' },
+    { name: 'Enrollment', href: 'enrollment' },
+    { name: 'Calendar', href: 'calendar' },
+    { name: 'Contact', href: 'contact' },
+];
+
+const staffData = [
+    { name: "Stefanie Boyd", title: "Owner/Director", experience: "Over 20 years of experience, CDA, CPR." },
+    { name: "Kennedy Warr", title: "Infant Room Lead Teacher", experience: "4 years experience, currently working on Associates Degree in Childcare, CPR." },
+    { name: "Kathy Bailey", title: "Toddler Room Lead Teacher", experience: "Over 10 years experience, CPR." },
+    { name: "Heaven Harris", title: "Teacher", experience: "4 Years experience, CPR, currently working on CDA." },
+    { name: "Keir Warr", title: "Teacher", experience: "5 Years experience, CDA, CPR, currently finishing up Associates Degree in Childcare." },
+];
+
+const testimonialsData = [
+    {
+        name: "Jessica P.",
+        text: "We absolutely love Hakuna Matatah! The staff is so caring and my child has learned so much. The environment is always clean and welcoming. Highly recommend."
+    },
+    {
+        name: "Mark T.",
+        text: "My two children have been attending for over a year now, and we couldn't be happier. The teachers are fantastic and the curriculum is fun and educational. It's a second home for them."
+    },
+    {
+        name: "Sarah L.",
+        text: "The communication from the staff is excellent. I always feel informed about my child's day and their progress. It gives me such peace of mind."
+    },
+    {
+        name: "David and Maria C.",
+        text: "We were nervous about putting our child in daycare, but Hakuna Matatah made the transition so smooth. The teachers are patient and genuinely love the kids. We are so grateful."
+    },
+];
+
+const calendarData = {
+    "2025": [
+        { month: "August", events: ["8/20 Parent Meeting", "8/25 MONDAY - 9/ FALL RESET"] },
+        { month: "September", events: ["9/2 TUESDAY WELCOME BACK"] },
+        { month: "November", events: ["11/27-11/28 THANKSGIVING BREAK"] },
+        { month: "December", events: ["12/23 LAST DAY", "12/25-1/3 WINTER BREAK"] },
+    ],
+    "2026": [
+        { month: "January", events: ["1/1 New Year’s Day", "1/2 Day After", "1/19 MONDAY MLK DAY"] },
+        { month: "April", events: ["4/3 FRIDAY GOOD FRIDAY", "4/6 MONDAY EASTER MONDAY"] },
+        { month: "May", events: ["5/25 MONDAY MEMORIAL DAY"] },
+    ]
+};
+
+const enrollmentData = {
+    fees: [
+        { age: "3 years of age and older", rate: "$200.00 / week" },
+        { age: "2.5 years of age and under", rate: "$225.00 / week" },
+        { age: "Infants 1.5 years of age and under", rate: "$275.00 / week" },
+    ],
+    dropIn: {
+        preschooler: "$60.00 / eight-hour day",
+        infant: "$75.00 / eight-hour day",
+    },
+    lateFees: [
+        "$35.00 late fee for tuition on Tuesday.",
+        "Additional $50.00 if tuition is not paid by Wednesday.",
+        "$5.00 per minute if child is not picked up at the contract time."
+    ],
+    otherFees: [
+        "Registration fee is $60.00 (waived if contract is signed after the tour).",
+        "Returned checks will be charged a $35.00 NSF fee."
+    ],
+    process: [
+        "Download and complete the enrollment packet.",
+        "Ensure a copy of your child's current immunization records or waivers is included.",
+        "Return the completed packet to the center in person.",
+    ]
+};
+
+const galleryImages = [
+    images.img1,
+    images.img2,
+    images.img3,
+    images.img4,
+];
+
+const contactInfo = {
+    address: "26140 W 7 Mile Road Redford, MI 48240",
+    phone: "313-694-3140",
+    email: "hakunamatatahchildcare@yahoo.com",
+    website: "hakunamatatahchildcare.com",
+    hours: "MONDAY-FRIDAY: 8:00 A.M.- 6:00P.M. *EXTENDED HOURS AVAILABLE SEE DIRECTOR*"
+};
+
+// Re-creating the CSS within the component to fix the import error.
+const style = `
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #F7FAF3;
+        color: #1D401D;
+    }
+
+    .font-inter {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .hero-section {
+        background-image: url(${images.school.src});
+        background-size: cover;
+        background-position: center;
+        height: 60vh;
+        position: relative;
+    }
+
+    .bg-black-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+`;
+
+function HeroSection() {
+    return (
+        <div className="relative h-[60vh] md:h-[80vh] bg-cover bg-center flex items-center justify-center p-4 rounded-b-3xl shadow-xl"
+            style={{ backgroundImage: `url(${images.school.src})` }}>
+            <div className="absolute inset-0 bg-black opacity-50 rounded-b-3xl"></div>
+            <div className="relative text-center text-white">
+                <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight drop-shadow-lg font-inter">
+                    Hakuna Matatah Preschool and Childcare Center
+                </h1>
+                <p className="mt-4 text-lg md:text-2xl font-semibold drop-shadow-md font-inter">
+                    "Where Learning and Care Meet"
+                </p>
+            </div>
+        </div>
+    );
+}
+
+function Section({ id, title, children }) {
+    return (
+        <section id={id} className="py-16 px-4 md:px-8 max-w-7xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-[#1D401D] font-inter">{title}</h2>
+            {children}
+        </section>
+    );
+}
+
+// New component for displaying hours of operation
+function HoursSection() {
+    return (
+        <Section id="hours" title="Hours of Operation">
+            <div className="bg-yellow-50 p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100 text-center font-inter">
+                <p className="text-2xl font-bold text-[#5C4033]">
+                    {contactInfo.hours}
+                </p>
+            </div>
+        </Section>
+    );
+}
+
+function AboutSection() {
+    return (
+        <Section id="about" title="About Us">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100 font-inter">
+                <div className="flex flex-col md:flex-row items-center md:space-x-8">
+                    <img src={images.owners.src} alt={images.owners.alt} className="w-full md:w-1/2 rounded-xl shadow-md mb-6 md:mb-0" />
+                    <div className="text-lg text-[#1D401D] space-y-4 leading-relaxed">
+                        <p>
+                            At Hakuna Matatah, we believe in the value and uniqueness of each child we serve. Our childcare experience is designed to promote each child's own individual social, emotional, physical, and cognitive development. As caregivers and educators, our mission is to provide a safe and developmentally appropriate learning environment, which fosters a child's natural desire to explore, discover, create, and become a lifelong learner.
+                        </p>
+                        <p>
+                            Hakuna Matatah has been open since 2015. Our owner, Stefanie Boyd, has been in childcare for over 20 years. She holds her staff and herself to high standards. Our goal and mission is to give the best care and support to each child. In doing this, we make future leaders of tomorrow through fun, enriching activities and learning.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </Section>
+    );
+}
+
+function StaffSection() {
+    return (
+        <Section id="staff" title="Our Staff">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100">
+                <div className="flex flex-col md:flex-row items-center md:space-x-8">
+                    <img src={images.staff.src} alt={images.staff.alt} className="w-full md:w-1/2 rounded-xl shadow-md mb-6 md:mb-0" />
+                    <div className="w-full">
+                        <ul className="text-lg text-[#1D401D] space-y-4 leading-relaxed font-inter">
+                            {staffData.map((person, index) => (
+                                <li key={index} className="bg-green-50 p-4 rounded-xl border border-gray-100 shadow-sm">
+                                    <h3 className="font-bold text-lg text-gray-900">{person.name}</h3>
+                                    <p className="text-sm italic text-gray-600">{person.title}</p>
+                                    <p className="text-sm text-gray-500">{person.experience}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </Section>
+    );
+}
+
+function TestimonialsSection() {
+    return (
+        <Section id="testimonials" title="Parent Testimonials">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100">
+                <div className="flex flex-col md:flex-row items-center md:space-x-8">
+                    <img src={images.parentTestimonies.src} alt={images.parentTestimonies.alt} className="w-full md:w-1/2 rounded-xl shadow-md mb-6 md:mb-0" />
+                    <div className="w-full">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-inter">
+                            {testimonialsData.map((testimonial, index) => (
+                                <div key={index} className="bg-green-50 p-6 rounded-2xl border border-gray-100 shadow-sm">
+                                    <p className="text-[#1D401D] italic">"{testimonial.text}"</p>
+                                    <p className="mt-4 font-semibold text-right text-[#1D401D]">- {testimonial.name}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Section>
+    );
+}
+
+function ClassroomSection() {
+    const [activeTab, setActiveTab] = useState('simba');
+
+    const renderClassroomContent = () => {
+        const classroom = curricula[activeTab];
+
+        return (
+            <div className="space-y-6">
+                <div className="flex flex-col md:flex-row md:space-x-8">
+                    <img src={images[activeTab].src} alt={images[activeTab].alt} className="w-full md:w-1/2 rounded-xl shadow-md mb-6 md:mb-0" />
+                    <div className="w-full text-[#1D401D]">
+                        <h3 className="text-2xl font-bold text-[#1D401D] mb-2 font-inter">{classroom.title}</h3>
+                        <p className="text-lg italic text-[#5C4033] mb-4">{classroom.ageRange}</p>
+                        <h4 className="text-xl font-semibold mt-4 mb-2 font-inter">Daily Schedule</h4>
+                        <ul className="list-disc list-inside space-y-1">
+                            {classroom.schedule.map((item, index) => (
+                                <li key={index}>
+                                    <span className="font-semibold">{item.time}:</span> {item.activity}
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="italic text-gray-500 text-sm mt-4">*All lesson plans are subject to change.*</p>
+                    </div>
+                </div>
+
+                <div className="border-t border-gray-200 pt-6">
+                    <h4 className="text-xl font-semibold mb-2 font-inter">Core Learning Objectives</h4>
+                    <ul className="list-disc list-inside space-y-1 text-[#1D401D]">
+                        {classroom.objectives.map((objective, index) => (
+                            <li key={index}>{objective}</li>
+                        ))}
+                    </ul>
+                </div>
+
+                <div className="border-t border-gray-200 pt-6">
+                    <h4 className="text-xl font-semibold mb-2 font-inter">Curriculum Overview (First 3 Weeks)</h4>
+                    <div className="space-y-4">
+                        {classroom.curriculumWeeks.map((week, index) => (
+                            <div key={index} className="bg-green-50 p-4 rounded-xl border border-gray-100 shadow-sm">
+                                <h5 className="font-bold text-[#1D401D]">{week.week}</h5>
+                                <ul className="list-disc list-inside text-sm text-gray-600 ml-4 space-y-1 mt-2">
+                                    {week.details.map((detail, detailIndex) => (
+                                        <li key={detailIndex}>{detail}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+    return (
+        <Section id="classrooms" title="Our Classrooms">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100 font-inter">
+                <div className="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-8">
+                    {Object.keys(curricula).map((key) => (
+                        <button
+                            key={key}
+                            onClick={() => setActiveTab(key)}
+                            className={`px-4 py-2 rounded-full font-semibold transition-colors duration-300
+                                ${activeTab === key
+                                    ? 'bg-[#38A169] text-white shadow-md'
+                                    : 'bg-yellow-100 text-[#5C4033] hover:bg-[#F6AD55]'
+                                }`}
+                        >
+                            {key.charAt(0).toUpperCase() + key.slice(1)}
+                        </button>
+                    ))}
+                </div>
+                {renderClassroomContent()}
+            </div>
+        </Section>
+    );
+}
+
+function GallerySection() {
+    return (
+        <Section id="gallery" title="Gallery">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100">
+                <p className="text-lg text-center text-[#1D401D] mb-8">A look at daily life and fun at Hakuna Matatah!</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {galleryImages.map((image, index) => (
+                        <div key={index} className="w-full h-64 overflow-hidden rounded-xl shadow-md transform transition-transform duration-300 hover:scale-105">
+                            <img src={image.src} alt={image.alt} className="w-full h-full object-cover" />
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </Section>
+    );
+}
+
+function EnrollmentSection() {
+    return (
+        <Section id="enrollment" title="Enrollment & Fees">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100 font-inter text-[#1D401D] space-y-8 leading-relaxed">
+                {/* Hours of Operation added to the top of the Enrollment page */}
+                <div className="text-center mb-6 p-4 rounded-xl bg-yellow-50 border border-gray-100 shadow-sm">
+                    <p className="font-semibold text-lg text-[#5C4033]">Hours of Operation: {contactInfo.hours}</p>
+                </div>
+                
+                {/* Fee Schedule */}
+                <div>
+                    <h3 className="text-2xl font-bold mb-4">Fee Schedule</h3>
+                    <p className="text-sm italic mb-4">Tuition payments are due on Mondays at the start of each week.</p>
+                    <div className="space-y-4">
+                        {enrollmentData.fees.map((fee, index) => (
+                            <div key={index} className="flex justify-between items-center bg-green-50 p-4 rounded-xl border border-gray-100 shadow-sm">
+                                <span className="font-semibold">{fee.age}:</span>
+                                <span className="font-bold text-[#38A169]">{fee.rate}</span>
+                            </div>
+                        ))}
+                    </div>
+                    <div className="mt-6 space-y-2 text-sm text-gray-700">
+                        <p><span className="font-semibold">Drop-in Rate:</span> {enrollmentData.dropIn.preschooler} (Preschoolers) and {enrollmentData.dropIn.infant} (Infants). Please call ahead for availability.</p>
+                        <p><span className="font-semibold">Registration Fee:</span> {enrollmentData.otherFees[0].replace(' (waived if contract is signed after the tour).', '')}</p>
+                        <p className="italic text-gray-500">The registration fee will be waived if a contract is signed after the tour.</p>
+                        <p><span className="font-semibold">Late Fees:</span> A ${enrollmentData.lateFees[0].match(/\$(\d+\.\d+)/)[1]} late fee is charged on Tuesday if tuition is not paid. An additional ${enrollmentData.lateFees[1].match(/\$(\d+\.\d+)/)[1]} is added by Wednesday. A late pick-up fee of ${enrollmentData.lateFees[2].match(/\$(\d+)/)[1]} per minute is charged after the contract time.</p>
+                    </div>
+                </div>
+
+                {/* Enrollment Process */}
+                <div>
+                    <h3 className="text-2xl font-bold mb-4">How to Enroll</h3>
+                    <p>To begin the enrollment process, please follow these steps:</p>
+                    <ol className="list-decimal list-inside space-y-2 ml-4 mt-4">
+                        {enrollmentData.process.map((step, index) => (
+                            <li key={index} className="text-gray-700">{step}</li>
+                        ))}
+                    </ol>
+                    <div className="mt-8 text-center">
+                        <a href="https://example.com/Complete-Enrollment-Packet.pdf"
+                           className="inline-block bg-[#38A169] text-white font-semibold py-3 px-6 rounded-xl shadow-md hover:bg-[#1D401D] transition-colors duration-300">
+                            Download Enrollment Packet
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </Section>
+    );
+}
+
+function CalendarSection() {
+    return (
+        <Section id="calendar" title="School Calendar">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100 font-inter text-[#1D401D] space-y-6">
+                <p className="text-lg">Here you can find all the important dates for the upcoming school year, including holidays and parent meetings.</p>
+                {Object.keys(calendarData).map((year) => (
+                    <div key={year}>
+                        <h3 className="text-2xl font-bold mb-4">{year}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {calendarData[year].map((monthData, index) => (
+                                <div key={index} className="bg-green-50 p-6 rounded-xl border border-gray-100 shadow-sm">
+                                    <h4 className="font-semibold text-lg mb-2 text-[#5C4033]">{monthData.month}</h4>
+                                    <ul className="list-disc list-inside space-y-1">
+                                        {monthData.events.map((event, eventIndex) => (
+                                            <li key={eventIndex} className="text-sm text-gray-700">{event}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </Section>
+    );
+}
+
+function ContactSection() {
+    return (
+        <Section id="contact" title="Contact Us">
+            <div className="bg-[#F7FAF3] p-6 md:p-12 rounded-2xl shadow-lg border border-gray-100 font-inter text-[#1D401D] space-y-4 leading-relaxed">
+                <p>We are located at:</p>
+                <p className="font-semibold text-[#1D401D]">{contactInfo.address}</p>
+                <p>Phone: <a href={`tel:${contactInfo.phone}`} className="text-[#38A169] hover:underline">{contactInfo.phone}</a></p>
+                <p>Email: <a href={`mailto:${contactInfo.email}`} className="text-[#38A169] hover:underline">{contactInfo.email}</a></p>
+                <p>Website: <a href={`https://${contactInfo.website}`} className="text-[#38A169] hover:underline">{contactInfo.website}</a></p>
+                <p>Hours of Operation: <span className="font-semibold">{contactInfo.hours}</span></p>
+            </div>
+        </Section>
+    );
+}
+
+function HomePage() {
+    return (
+        <>
+            <HeroSection />
+            <AboutSection />
+            <HoursSection />
+            <StaffSection />
+            <TestimonialsSection />
+        </>
+    );
+}
+
+function Footer() {
+    return (
+        <footer className="bg-[#5C4033] text-white p-6 text-center rounded-t-3xl shadow-xl font-inter">
+            <p>&copy; {new Date().getFullYear()} Hakuna Matatah Preschool and Childcare Center. All Rights Reserved.</p>
+            <p className="text-sm mt-2">Designed with care.</p>
+        </footer>
+    );
+}
+
+function App() {
+    const [currentPage, setCurrentPage] = useState('home');
+
+    const renderPage = () => {
+        switch (currentPage) {
+            case 'home':
+                return <HomePage />;
+            case 'about':
+                return <AboutSection />;
+            case 'staff':
+                return <StaffSection />;
+            case 'classrooms':
+                return <ClassroomSection />;
+            case 'gallery':
+                return <GallerySection />;
+            case 'enrollment':
+                return <EnrollmentSection />;
+            case 'calendar':
+                return <CalendarSection />;
+            case 'contact':
+                return <ContactSection />;
+            default:
+                return null;
+        }
+    };
+
+    return (
+        <div className="bg-[#F7FAF3] text-[#1D401D]">
+            <style>{style}</style>
+            <header className="sticky top-0 z-50 bg-[#F7FAF3] shadow-lg rounded-b-3xl py-4">
+                <nav className="max-w-7xl mx-auto flex justify-between items-center px-4 md:px-8">
+                    <h1 className="text-xl md:text-2xl font-bold text-[#38A169] font-inter cursor-pointer" onClick={() => setCurrentPage('home')}>Hakuna Matatah</h1>
+                    <div className="hidden md:flex space-x-6 font-inter">
+                        {navItems.map((item) => (
+                            <button key={item.name} onClick={() => setCurrentPage(item.href)}
+                                className={`font-medium transition-colors duration-300 hover:text-[#38A169]
+                                ${currentPage === item.href ? 'text-[#38A169]' : 'text-[#5C4033]'}`}>
+                                {item.name}
+                            </button>
+                        ))}
+                    </div>
+                    <button className="md:hidden text-[#1D401D] hover:text-[#38A169]">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </nav>
+            </header>
+            <main>
+                {renderPage()}
+            </main>
+            <Footer />
+        </div>
+    );
+}
+
+export default App;
